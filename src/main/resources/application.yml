@@ -62,14 +62,14 @@ server:
 
 # Free-tier keep-alive (KeepAlivePinger). Off locally; turned on in application-prod.yml.
 # Services get a liveness ping every 10 min (Render sleeps after 15 min idle); each service's full
-# health, which checks its database, runs every 12 h (Supabase pauses after a week idle).
+# health, which checks its database, runs every hour (free Aiven and Supabase databases power off when idle).
 keepalive:
   enabled: ${KEEPALIVE_ENABLED:false}
   # Render sets RENDER_EXTERNAL_URL itself — pinging our own public URL keeps the gateway awake too.
   self-url: ${RENDER_EXTERNAL_URL:}
   service-urls: ${CATALOG_SVC_URL:},${PLAYBACK_SVC_URL:},${RECOMMENDATION_SVC_URL:},${LIBRARY_SVC_URL:},${ACTIVITY_SVC_URL:},${SOCIAL_SVC_URL:}
   services-interval: ${KEEPALIVE_SERVICES_INTERVAL:PT10M}
-  database-interval: ${KEEPALIVE_DATABASE_INTERVAL:PT12H}
+  database-interval: ${KEEPALIVE_DATABASE_INTERVAL:PT1H}
 
 management:
   endpoints:

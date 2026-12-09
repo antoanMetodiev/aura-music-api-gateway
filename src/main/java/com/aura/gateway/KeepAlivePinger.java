@@ -21,7 +21,7 @@ import reactor.core.publisher.Mono;
  *   <li>Render spins a free web service down after 15 minutes without inbound traffic, so every
  *       service — the gateway itself included, through its public URL — gets a cheap liveness
  *       ping well inside that window. Liveness does not touch the database.</li>
- *   <li>Supabase pauses a free project after a week without activity, so every 12 hours each
+ *   <li>Free databases (Aiven, Supabase) power off when idle, so every hour each
  *       service's full {@code /actuator/health} runs, which includes its database check.</li>
  * </ul>
  *
@@ -61,7 +61,7 @@ class KeepAlivePinger {
     }
 
     @Scheduled(initialDelayString = "${keepalive.database-initial-delay:PT2M}",
-               fixedDelayString = "${keepalive.database-interval:PT12H}")
+               fixedDelayString = "${keepalive.database-interval:PT1H}")
     void pingDatabase() {
         ping(serviceUrls, "/actuator/health", "database");
     }
